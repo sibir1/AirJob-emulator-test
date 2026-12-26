@@ -1,0 +1,182 @@
+API 34 14 webview ['Current WebView package (name, version): (com.google.android.webview, 113.0.5672.136)']
+
+### install
+Performing Streamed Install
+Success
+   -> OK
+
+### first launch
+[('Status', 'ok'), ('LaunchState', 'COLD'), ('TotalTime', '3595')]
+permission dialog on launch: False
+   -> OK
+
+### onboarding
+ not False else 'FAIL',''))
+           ~^^
+  File "/home/runner/work/AirJob-emulator-test/AirJob-emulator-test/test/e2e.py", line 80, in _
+    tap('^Русский$'); tap('^Далее'); typ('obBiz','Denis Air Tech'); typ('obPhone','0501234567'); hidekb(); tap('^Далее'); tap('^Готово'); allow(); return has('Клиенты')
+                                                                                                                          ~~~^^^^^^^^^^^
+  File "/home/runner/work/AirJob-emulator-test/AirJob-emulator-test/test/e2e.py", line 40, in tap
+    if must: raise AssertionError(f'not found: {pat or id}')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: not found: ^Готово
+
+   -> FAIL
+
+### bug address lost
+Traceback (most recent call last):
+  File "/home/runner/work/AirJob-emulator-test/AirJob-emulator-test/test/e2e.py", line 63, in deco
+    try: r=f(); res.append((name,'OK' if r is not False else 'FAIL',''))
+           ~^^
+  File "/home/runner/work/AirJob-emulator-test/AirJob-emulator-test/test/e2e.py", line 83, in _
+    tap('^Клиенты$'); tap('Новый клиент'); tap(id='cfSave'); time.sleep(3)
+                      ~~~^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AirJob-emulator-test/AirJob-emulator-test/test/e2e.py", line 40, in tap
+    if must: raise AssertionError(f'not found: {pat or id}')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: not found: Новый клиент
+
+   -> FAIL
+
+### new client
+st):
+  File "/home/runner/work/AirJob-emulator-test/AirJob-emulator-test/test/e2e.py", line 63, in deco
+    try: r=f(); res.append((name,'OK' if r is not False else 'FAIL',''))
+           ~^^
+  File "/home/runner/work/AirJob-emulator-test/AirJob-emulator-test/test/e2e.py", line 90, in _
+    tap('^Клиенты$'); tap('Новый клиент'); typ('cfName','Test Client'); typ('cfPhone','0521112233'); hidekb()
+                      ~~~^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AirJob-emulator-test/AirJob-emulator-test/test/e2e.py", line 40, in tap
+    if must: raise AssertionError(f'not found: {pat or id}')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: not found: Новый клиент
+
+   -> FAIL
+
+### native date picker
+/AirJob-emulator-test/test/e2e.py", line 63, in deco
+    try: r=f(); res.append((name,'OK' if r is not False else 'FAIL',''))
+           ~^^
+  File "/home/runner/work/AirJob-emulator-test/AirJob-emulator-test/test/e2e.py", line 95, in _
+    tap('Новый выезд'); time.sleep(1); allow(); tap(id='jDate'); time.sleep(2); shot('date_picker'); dump('date_picker'); sh('input keyevent 4'); time.sleep(1); return has('Время')
+    ~~~^^^^^^^^^^^^^^^
+  File "/home/runner/work/AirJob-emulator-test/AirJob-emulator-test/test/e2e.py", line 40, in tap
+    if must: raise AssertionError(f'not found: {pat or id}')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: not found: Новый выезд
+
+   -> FAIL
+
+### new job with reminder
+Traceback (most recent call last):
+  File "/home/runner/work/AirJob-emulator-test/AirJob-emulator-test/test/e2e.py", line 63, in deco
+    try: r=f(); res.append((name,'OK' if r is not False else 'FAIL',''))
+           ~^^
+  File "/home/runner/work/AirJob-emulator-test/AirJob-emulator-test/test/e2e.py", line 98, in _
+    for _ in range(6): tap(id='jStartPlus')
+                       ~~~^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AirJob-emulator-test/AirJob-emulator-test/test/e2e.py", line 40, in tap
+    if must: raise AssertionError(f'not found: {pat or id}')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: not found: jStartPlus
+
+   -> FAIL
+
+### restart keeps data
+[('Status', 'ok'), ('LaunchState', 'COLD'), ('TotalTime', '1870')]
+   -> FAIL
+
+### reboot keeps alarm
+ALARMS after boot []
+   -> FAIL
+
+### reminder fires
+restarting adbd as root
+before Sat Dec 26 09:42:48 UTC 2026
+   -> FAIL
+
+### open from notification
+tapped False
+   -> FAIL
+
+### screens
+   -> OK
+
+### pro without play
+mulator-test/test/e2e.py", line 63, in deco
+    try: r=f(); res.append((name,'OK' if r is not False else 'FAIL',''))
+           ~^^
+  File "/home/runner/work/AirJob-emulator-test/AirJob-emulator-test/test/e2e.py", line 131, in _
+    tap('^Ещё$'); tap('AirJob Pro'); time.sleep(2); shot('paywall'); tap('Навсегда'); time.sleep(3); shot('buy'); dump('buy'); r=alive(); sh('input keyevent 4'); time.sleep(1);
+                  ~~~^^^^^^^^^^^^^^
+  File "/home/runner/work/AirJob-emulator-test/AirJob-emulator-test/test/e2e.py", line 40, in tap
+    if must: raise AssertionError(f'not found: {pat or id}')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: not found: AirJob Pro
+
+   -> FAIL
+
+### phone calendar
+irJob-emulator-test/AirJob-emulator-test/test/e2e.py", line 63, in deco
+    try: r=f(); res.append((name,'OK' if r is not False else 'FAIL',''))
+           ~^^
+  File "/home/runner/work/AirJob-emulator-test/AirJob-emulator-test/test/e2e.py", line 136, in _
+    tap('^Ещё$'); tap('Встречи из календаря'); time.sleep(1); shot('gcal'); dump('gcal'); sh('input keyevent 4'); return front()
+                  ~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/AirJob-emulator-test/AirJob-emulator-test/test/e2e.py", line 40, in tap
+    if must: raise AssertionError(f'not found: {pat or id}')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: not found: Встречи из календаря
+
+   -> FAIL
+
+### dark theme
+   -> OK
+
+### large font
+   -> OK
+
+### rotation
+   -> OK
+
+### back exits cleanly
+in front after 3x back: False
+[('Status', 'ok'), ('LaunchState', 'WARM'), ('TotalTime', '504')]
+   -> OK
+
+### monkey 3000
+-syskeys" mCurArgData="null" mNextArg=3 argwas="--pct-syskeys" nextarg="0"
+data="0"
+arg="--pct-appswitch" mCurArgData="null" mNextArg=5 argwas="--pct-appswitch" nextarg="0"
+data="0"
+arg="--throttle" mCurArgData="null" mNextArg=7 argwas="--throttle" nextarg="60"
+data="60"
+data="7"
+arg="--ignore-security-exceptions" mCurArgData="null" mNextArg=11 argwas="--ignore-security-exceptions" nextarg="3000"
+
+   -> OK
+
+### crashes
+### js console
+[INFO:CONSOLE(1569)] "Ignored attempt to cancel a touchmove event with cancelable=false, for example because scrolling is in progress and cannot be interrupted.", source: https://appassets.androidplatform.net/assets/www/app.js (1569)
+
+### SUMMARY
+OK   install 
+OK   first launch 
+FAIL onboarding not found: ^Готово
+FAIL bug address lost not found: Новый клиент
+FAIL new client not found: Новый клиент
+FAIL native date picker not found: Новый выезд
+FAIL new job with reminder not found: jStartPlus
+FAIL restart keeps data 
+FAIL reboot keeps alarm 
+FAIL reminder fires 
+FAIL open from notification 
+OK   screens 
+FAIL pro without play not found: AirJob Pro
+FAIL phone calendar not found: Встречи из календаря
+OK   dark theme 
+OK   large font 
+OK   rotation 
+OK   back exits cleanly 
+OK   monkey 3000 
