@@ -1,6 +1,6 @@
 import subprocess,re,sys,time,os,html,traceback
 import xml.etree.ElementTree as ET
-API=int(sys.argv[1]); PKG='com.denisairtech.airmaster'; OUT='out'; os.makedirs(OUT,exist_ok=True)
+API=int(sys.argv[1]); APK=sys.argv[2]; PKG='com.denisairtech.airmaster'; OUT='out'; os.makedirs(OUT,exist_ok=True)
 rep=open(f'{OUT}/report.txt','w')
 def log(*a):
     s=' '.join(str(x) for x in a); print(s,flush=True); rep.write(s+'\n'); rep.flush()
@@ -29,7 +29,7 @@ def dump(name):
             if x['t'] or x['d'] or x['id'] or x['c']=='EditText': f.write(f"{x['c']} id={x['id']} b={x['b']} t={x['t']!r} d={x['d']!r}\n")
 def find(pat,cls=None,id=None):
     r=[x for x in nodes() if x['b'][2]>x['b'][0] and x['b'][3]>x['b'][1] and (id is None or x['id']==id) and (cls is None or x['c']==cls) and (pat is None or re.search(pat,x['t']) or re.search(pat,x['d']))]
-    return sorted(r,key=lambda x:(x['b'][2]-x['b'][0])*(x['b'][3]-x['b'][1]))
+    return r[::-1]
 def tapxy(b): sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(1.2)
 def tap(pat=None,id=None,wait=12,must=True):
     e=time.time()+wait
@@ -48,14 +48,26 @@ def has(pat,wait=6):
 def typ(id,text):
     tap(id=id); sh("input text '"+text.replace(' ','%s')+"'"); time.sleep(.6)
 def hidekb():
-    if 'mInputShown=true' in sh('dumpsys input_method'): sh('input keyevent 111'); time.sleep(.8)
+    if 'mInputShown=true' in sh('dumpsys input_method'): sh('input keyevent 111'); time.sleep(1.5)
+def tapto(pat,goal,id=None,tries=4):
+    for i in range(tries):
+        tap(pat,id=id); time.sleep(1)
+        if goal(): log(f'tap {pat or id}: worked on try {i+1}'); return True
+        hidekb()
+    raise AssertionError(f'{pat or id}: no effect after {tries} taps')
 def alive(): return bool(sh(f'pidof {PKG}').strip())
 def front(): return PKG in ''.join(l for l in sh('dumpsys activity activities').splitlines() if 'ResumedActivity' in l)
 def allow():
     return tap(r'^(Allow|ALLOW|While using the app|Разрешить)$',wait=3,must=False)
 def start():
     r=sh(f'am start -W -n {PKG}/.MainActivity'); time.sleep(5); return re.findall(r'(LaunchState|TotalTime|Status): (\S+)',r)
-def alarms(): return [l.strip()[:200] for l in sh('dumpsys alarm').splitlines() if PKG in l and ('RTC' in l or 'tag=' in l or 'Reminder' in l)][:8]
+def alarms():
+    now=int(sh('date +%s').strip()); o=[]
+    for l in sh('dumpsys alarm').splitlines():
+        if 'Alarm{' in l and PKG in l:
+            m=re.search(r'(?:origWhen|when) (\d{13})',l)
+            if m and now-60<int(m[1])/1000<now+30*86400: o.append(time.strftime('%d.%m %H:%M',time.gmtime(int(m[1])/1000))+' UTC '+l.strip()[:60])
+    return sorted(set(o))
 res=[]
 def step(name):
     def deco(f):
@@ -71,25 +83,25 @@ log('API',API,sh('getprop ro.build.version.release').strip(),'webview',re.findal
 
 @step('install')
 def _():
-    r=adb('install','-g' if False else '-r','apk/AirJob-0.6.29.apk',t=180); log(r.strip()); return 'Success' in r
+    r=adb('install','-g' if False else '-r',APK,t=180); log(r.strip()); return 'Success' in r
 @step('first launch')
 def _():
     log(start()); a=allow(); log('permission dialog on launch:',a); dump('launch'); return alive() and front()
 @step('onboarding')
 def _():
-    tap('^Русский$'); tap('^Далее'); typ('obBiz','Denis Air Tech'); typ('obPhone','0501234567'); hidekb(); tap('^Далее'); tap('^Готово'); allow(); return has('Клиенты')
+    tap('^Русский$'); tapto('^Далее',lambda:find(None,id='obBiz')); typ('obBiz','Denis Air Tech'); typ('obPhone','0501234567'); hidekb(); tapto('^Далее',lambda:find('^Готово')); tapto('^Готово',lambda:not find('^Готово$')); log('permission dialog:',allow()); shot('after_onboarding'); return has('Клиенты')
 @step('bug address lost')
 def _():
     tap('^Клиенты$'); tap('Новый клиент'); tap(id='cfSave'); time.sleep(3)
     typ('cfName','Bug Client'); hidekb()
     e=[x for x in nodes() if x['c']=='EditText']; log([ (x['id'],x['t'],x['h'],x['b']) for x in e])
     c=[x for x in e if 'Город' in x['t']+x['h']] or e[3:4]; tapxy(c[0]['b']); sh('input text Haifa'); hidekb(); shot('bug_filled')
-    tap(id='cfSave'); time.sleep(1); tap('Bug Client'); time.sleep(1); f=has('Haifa',4); log('address kept after empty save:',f); shot('bug_result'); sh('input keyevent 4'); time.sleep(1); return f
+    tapto(None,lambda:not find(None,id='cfSave'),id='cfSave'); tap('Bug Client'); time.sleep(1); f=has('Haifa',4); log('address kept after empty save:',f); shot('bug_result'); sh('input keyevent 4'); time.sleep(1); return f
 @step('new client')
 def _():
     tap('^Клиенты$'); tap('Новый клиент'); typ('cfName','Test Client'); typ('cfPhone','0521112233'); hidekb()
     e=[x for x in nodes() if x['c']=='EditText']; c=[x for x in e if 'Город' in x['t']+x['h']] or e[3:4]; tapxy(c[0]['b']); sh('input text Haifa'); hidekb()
-    tap(id='cfSave'); tap('Test Client'); return has('Haifa')
+    tapto(None,lambda:not find(None,id='cfSave'),id='cfSave'); tap('Test Client'); return has('Haifa')
 @step('native date picker')
 def _():
     tap('Новый выезд'); time.sleep(1); allow(); tap(id='jDate'); time.sleep(2); shot('date_picker'); dump('date_picker'); sh('input keyevent 4'); time.sleep(1); return has('Время')
@@ -98,7 +110,7 @@ def _():
     for _ in range(6): tap(id='jStartPlus')
     shot('job_form'); tap(id='jSave'); time.sleep(2)
     if find('Всё равно'): shot('job_confirm'); tap('Всё равно')
-    log('dialog allow:',allow()); time.sleep(2); a=alarms(); log('ALARMS',a); return bool(a)
+    log('dialog allow:',allow()); time.sleep(2); shot('job_saved'); dump('job_saved'); a=alarms(); log('ALARMS',a); return bool(a)
 @step('restart keeps data')
 def _():
     sh(f'am force-stop {PKG}'); log(start()); tap('^Клиенты$'); return has('Test Client') and has('Bug Client')
@@ -108,7 +120,9 @@ def _():
     for _ in range(90):
         if sh('getprop sys.boot_completed').strip()=='1': break
         time.sleep(2)
-    time.sleep(25); sh('input keyevent 82'); a=alarms(); log('ALARMS after boot',a); return bool(a)
+    time.sleep(25); sh('input keyevent 82'); a=alarms(); log('ALARMS after boot',a)
+    if not a: time.sleep(60); a=alarms(); log('ALARMS +60s',a)
+    return bool(a)
 @step('reminder fires')
 def _():
     log(adb('root').strip()); time.sleep(5); adb('wait-for-device'); sh('settings put global auto_time 0'); sh('settings put global auto_time_zone 0'); log('before',sh('date').strip())

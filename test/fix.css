@@ -1,0 +1,17 @@
+
+.seg button{text-align:center}
+html[data-theme=dark] .hr{color:var(--mu)}
+html[data-theme=dark] .ub-type .ublk-t{color:#A5B4FC}
+html[data-theme=dark] .ub-model .ublk-t{color:#7DD3FC}
+html[data-theme=dark] .ub-place .ublk-t{color:#5EEAD4}
+html[data-theme=dark] .ub-dates .ublk-t{color:#FCD34D}
+html[data-theme=dark] .ub-svc .ublk-t{color:#FDBA74}
+@media (max-width:380px){
+  .acts3{grid-template-columns:repeat(3,auto)}
+  .acts3 .abtn{flex-direction:column;gap:3px;font-size:12px;padding:6px 4px;min-width:0}
+  #jdBar .btn.big{font-size:13.5px;padding:0 6px;gap:5px}
+  .cal-h .mtitle{font-size:14px;padding:0 2px}
+  .cal-h{gap:4px;padding-inline:8px}
+  .cal-h .seg.sm button{padding:5px;font-size:11.5px}
+  .cal-h .hbtn.today{padding:0 7px;font-size:11.5px}
+}
