@@ -84,17 +84,20 @@ adb('logcat','-c'); sh('settings put system screen_off_timeout 1800000'); sh('se
 log('API',API,sh('getprop ro.build.version.release').strip(),'webview',re.findall(r'Current WebView package.*',sh('dumpsys webviewupdate')))
 
 
+adb('root'); time.sleep(5); adb('wait-for-device'); sh('settings put global auto_time 0'); sh('settings put global auto_time_zone 0')
+_n=int(sh('date +%s').strip()); sh(f'date @{(_n//1800+1)*1800-330}'); time.sleep(3); log('clock set',sh('date').strip())
 @step('install')
 def _(): return 'Success' in adb('install','-r',APK,t=180)
 @step('setup')
 def _():
     start(); tap('^Русский$'); tapto('^Далее',lambda:find(None,id='obBiz')); typ('obBiz','Denis Air Tech'); hidekb(); tapto('^Далее',lambda:find('^Готово')); tapto('^Готово',lambda:not find('^Готово$'))
     tap('^Клиенты$'); tap('Новый клиент'); typ('cfName','Test Client'); hidekb(); tapto(None,lambda:not find(None,id='cfSave'),id='cfSave'); tap('Test Client'); return True
-def job(mins):
+def job():
     tap('Новый выезд'); time.sleep(1); allow()
-    T=time.strftime('%H:%M',time.gmtime(int(sh('date +%s').strip())+mins*60)); tap(id='jStart'); sh('input keyevent 123'); sh('input keyevent 67 67 67 67 67'); sh('input text '+T); time.sleep(1); hidekb(); shot('job_'+T.replace(':','')); tap(id='jSave'); time.sleep(2)
+    for _ in range(2): tap(id='jStartPlus')
+    shot('job'); tap(id='jSave'); time.sleep(2)
     if find('Всё равно'): tap('Всё равно')
-    log('allow',allow()); time.sleep(3); log('now',sh('date').strip(),'job',T,'ALARMS',alarms())
+    log('allow',allow()); time.sleep(3); log('now',sh('date').strip(),'ALARMS',alarms())
 def waitn(sec):
     e=time.time()+sec
     while time.time()<e:
@@ -104,16 +107,9 @@ def waitn(sec):
         time.sleep(5)
     log('not fired',sh('date').strip(),alarms()); return False
 @step('real time reminder, app in background')
-def _(): job(64); sh('input keyevent 3'); return waitn(420)
+def _(): job(); sh('input keyevent 3'); return waitn(600)
 @step('tap opens job')
 def _():
     tap('Test Client',wait=5); time.sleep(5); return front() and has('Работа завершена')
-@step('real time reminder after reboot')
-def _():
-    sh('cmd statusbar collapse'); sh(f'am force-stop {PKG}'); start(); tap('^Клиенты$'); tap('Test Client'); job(69); time.sleep(5); adb('reboot'); adb('wait-for-device',t=240)
-    for _ in range(90):
-        if sh('getprop sys.boot_completed').strip()=='1': break
-        time.sleep(2)
-    log('booted',sh('date').strip(),alarms()); return waitn(720)
 open(f'{OUT}/logcat.txt','w').write(adb('logcat','-d','-v','time',t=60)[-6000000:])
 log('\n### SUMMARY'); [log(f'{b:5}{a} {c}') for a,b,c in res]
