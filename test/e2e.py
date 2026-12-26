@@ -1,6 +1,6 @@
 import subprocess,re,sys,time,os,html,traceback
 import xml.etree.ElementTree as ET
-API=int(sys.argv[1]); APK=sys.argv[2]; PKG='com.denisairtech.airmaster'; OUT='out'; os.makedirs(OUT,exist_ok=True)
+API=int(sys.argv[1]); APK=sys.argv[2]; PKG='com.denisairtech.airmaster'; OUT='out/e2e'; os.makedirs(OUT,exist_ok=True)
 rep=open(f'{OUT}/report.txt','w')
 def log(*a):
     s=' '.join(str(x) for x in a); print(s,flush=True); rep.write(s+'\n'); rep.flush()
@@ -83,6 +83,14 @@ def step(name):
 adb('logcat','-c'); sh('settings put system screen_off_timeout 1800000'); sh('settings put secure show_ime_with_hard_keyboard 1'); sh('settings put global hide_error_dialogs 1')
 log('API',API,sh('getprop ro.build.version.release').strip(),'webview',re.findall(r'Current WebView package.*',sh('dumpsys webviewupdate')))
 
+OLD='apk/AirJob-0.6.29.apk'
+if API>=34:
+    @step('upgrade from 0.6.29 keeps data')
+    def _():
+        log(adb('install','-r',OLD,t=180).strip()); start(); tap('^Русский$'); tapto('^Далее',lambda:find(None,id='obBiz')); typ('obBiz','Denis Air Tech'); hidekb(); tapto('^Далее',lambda:find('^Готово')); tapto('^Готово',lambda:not find('^Готово$'))
+        tap('^Клиенты$'); tap('Новый клиент'); typ('cfName','Old Client'); hidekb(); tapto(None,lambda:not find(None,id='cfSave'),id='cfSave'); time.sleep(2)
+        r=adb('install','-r',APK,t=180); log('upgrade:',r.strip()); log(re.findall('versionName=\\S+',sh(f'dumpsys package {PKG}'))); start(); tap('^Клиенты$'); return 'Success' in r and has('Old Client')
+    sh(f'pm clear {PKG}')
 @step('install')
 def _():
     r=adb('install','-g' if False else '-r',APK,t=180); log(r.strip()); return 'Success' in r

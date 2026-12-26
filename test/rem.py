@@ -1,6 +1,6 @@
 import subprocess,re,sys,time,os,html,traceback
 import xml.etree.ElementTree as ET
-API=int(sys.argv[1]); APK=sys.argv[2]; PKG='com.denisairtech.airmaster'; OUT='out'; os.makedirs(OUT,exist_ok=True)
+API=int(sys.argv[1]); APK=sys.argv[2]; PKG='com.denisairtech.airmaster'; OUT='out/rem'; os.makedirs(OUT,exist_ok=True)
 rep=open(f'{OUT}/report.txt','w')
 def log(*a):
     s=' '.join(str(x) for x in a); print(s,flush=True); rep.write(s+'\n'); rep.flush()
@@ -87,7 +87,8 @@ log('API',API,sh('getprop ro.build.version.release').strip(),'webview',re.findal
 adb('root'); time.sleep(5); adb('wait-for-device'); sh('settings put global auto_time 0'); sh('settings put global auto_time_zone 0')
 _n=int(sh('date +%s').strip()); sh(f'date @{(_n//1800+1)*1800-330}'); time.sleep(3); log('clock set',sh('date').strip())
 @step('install')
-def _(): return 'Success' in adb('install','-r',APK,t=180)
+def _():
+    r=adb('install','-r',APK,t=180); sh(f'pm clear {PKG}'); return 'Success' in r
 @step('setup')
 def _():
     start(); tap('^Русский$'); tapto('^Далее',lambda:find(None,id='obBiz')); typ('obBiz','Denis Air Tech'); hidekb(); tapto('^Далее',lambda:find('^Готово')); tapto('^Готово',lambda:not find('^Готово$'))
@@ -103,7 +104,7 @@ def waitn(sec):
     while time.time()<e:
         nt=[l.strip() for l in sh('dumpsys notification --noredact').splitlines()]
         k=[i for i,l in enumerate(nt) if 'NotificationRecord' in l and PKG in l]
-        if k: log('FIRED',sh('date').strip(),[l for l in nt[k[0]:k[0]+90] if re.match(r'android\.(title|text)',l)][:4]); sh('cmd statusbar expand-notifications'); time.sleep(2); return True
+        if k: log('FIRED',sh('date').strip(),[l for l in nt[k[0]:k[0]+90] if re.match(r'android\.(title|text)|publicVersion|vis=',l)][:8]); sh('cmd statusbar expand-notifications'); time.sleep(2); return True
         time.sleep(5)
     log('not fired',sh('date').strip(),alarms()); return False
 @step('real time reminder, app in background')
