@@ -1,0 +1,112 @@
+API 29 10 webview ['Current WebView package (name, version): (com.google.android.webview, 74.0.3729.185)']
+
+### install
+Performing Streamed Install
+Success
+   -> OK
+
+### first launch
+[('Status', 'ok'), ('LaunchState', 'COLD'), ('TotalTime', '2507')]
+permission dialog on launch: False
+   -> OK
+
+### onboarding
+tap ^Далее: worked on try 1
+tap ^Далее: worked on try 1
+tap ^Готово: worked on try 1
+permission dialog: False
+   -> OK
+
+### bug address lost
+[('cfName', 'Bug Client', '', [28, 451, 1052, 580]), ('cfPhone', '', '', [28, 656, 1052, 784]), ('', '', '', [65, 908, 892, 1023]), ('', '', '', [65, 1018, 1018, 1149]), ('', '', '', [65, 1144, 1018, 1275]), ('', '', '', [65, 1270, 532, 1386]), ('', '', '', [548, 1270, 1018, 1386]), ('', '', '', [65, 1380, 1018, 1496]), ('cfTag', '', '', [28, 1779, 1052, 1892]), ('cfNotes', '', '', [28, 1968, 1052, 2194])]
+tap cfSave: worked on try 1
+address kept after empty save: True
+   -> OK
+
+### new client
+tap cfSave: worked on try 1
+   -> OK
+
+### native date picker
+   -> OK
+
+### new job with reminder
+dialog allow: False
+ALARMS ['26.12 17:30 UTC RTC_WAKEUP #0: Alarm{3254f71 type 0 when 1798306200000 com.d']
+   -> OK
+
+### restart keeps data
+[('Status', 'ok'), ('LaunchState', 'COLD'), ('TotalTime', '1337')]
+   -> OK
+
+### reboot keeps alarm
+ALARMS after boot ['26.12 17:30 UTC RTC_WAKEUP #0: Alarm{b4d3fc3 type 0 when 1798306200000 com.d']
+   -> OK
+
+### reminder fires
+restarting adbd as root
+before Sat Dec 26 15:27:01 UTC 2026
+   -> FAIL
+
+### open from notification
+tapped False
+   -> FAIL
+
+### screens
+   -> OK
+
+### pro without play
+   -> OK
+
+### phone calendar
+   -> OK
+
+### dark theme
+   -> OK
+
+### large font
+   -> OK
+
+### rotation
+   -> OK
+
+### back exits cleanly
+in front after 3x back: False
+[('Status', 'ok'), ('LaunchState', 'WARM'), ('TotalTime', '418')]
+   -> OK
+
+### monkey 3000
+-syskeys" mCurArgData="null" mNextArg=3 argwas="--pct-syskeys" nextarg="0"
+data="0"
+arg="--pct-appswitch" mCurArgData="null" mNextArg=5 argwas="--pct-appswitch" nextarg="0"
+data="0"
+arg="--throttle" mCurArgData="null" mNextArg=7 argwas="--throttle" nextarg="60"
+data="60"
+data="7"
+arg="--ignore-security-exceptions" mCurArgData="null" mNextArg=11 argwas="--ignore-security-exceptions" nextarg="3000"
+
+   -> OK
+
+### crashes
+### js console
+
+### SUMMARY
+OK   install 
+OK   first launch 
+OK   onboarding 
+OK   bug address lost 
+OK   new client 
+OK   native date picker 
+OK   new job with reminder 
+OK   restart keeps data 
+OK   reboot keeps alarm 
+FAIL reminder fires 
+FAIL open from notification 
+OK   screens 
+OK   pro without play 
+OK   phone calendar 
+OK   dark theme 
+OK   large font 
+OK   rotation 
+OK   back exits cleanly 
+OK   monkey 3000 
