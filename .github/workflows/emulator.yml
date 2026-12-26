@@ -12,9 +12,8 @@ jobs:
       matrix:
         include:
           - {api: 34, v: orig}
-          - {api: 36, v: orig}
           - {api: 29, v: fixed}
-          - {api: 36, v: fixed}
+
     steps:
       - uses: actions/checkout@v4
       - name: KVM
@@ -39,11 +38,11 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated
-          script: python3 test/e2e.py ${{ matrix.api }} ${{ matrix.v == 'fixed' && 'fixed.apk' || 'apk/AirJob-0.6.29.apk' }}
+          script: python3 test/rem.py ${{ matrix.api }} ${{ matrix.v == 'fixed' && 'fixed.apk' || 'apk/AirJob-0.6.29.apk' }}
       - name: Save results
         if: always()
         run: |
-          mkdir -p out && cd out && git init -q -b results-${{ matrix.api }}-${{ matrix.v }}
+          mkdir -p out && cd out && git init -q -b results-rem-${{ matrix.api }}-${{ matrix.v }}
           git config user.name ci && git config user.email ci@users.noreply.github.com
           git add -A && git commit -q --allow-empty -m "run ${{ github.run_number }}"
-          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:results-${{ matrix.api }}-${{ matrix.v }}
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:results-rem-${{ matrix.api }}-${{ matrix.v }}
