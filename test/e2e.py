@@ -48,7 +48,7 @@ def has(pat,wait=6):
 def typ(id,text):
     tap(id=id); sh("input text '"+text.replace(' ','%s')+"'"); time.sleep(.6)
 def hidekb():
-    if 'mInputShown=true' in sh('dumpsys input_method'): sh('input keyevent 111'); time.sleep(1.5)
+    if 'mInputShown=true' in sh('dumpsys input_method'): sh('input keyevent 4'); time.sleep(1.5)
 def tapto(pat,goal,id=None,tries=4):
     for i in range(tries):
         tap(pat,id=id); time.sleep(1)
@@ -57,6 +57,8 @@ def tapto(pat,goal,id=None,tries=4):
     raise AssertionError(f'{pat or id}: no effect after {tries} taps')
 def alive(): return bool(sh(f'pidof {PKG}').strip())
 def front(): return PKG in ''.join(l for l in sh('dumpsys activity activities').splitlines() if 'ResumedActivity' in l)
+def calm():
+    if find('responding'): tap('^Wait$',wait=2,must=False)
 def allow():
     return tap(r'^(Allow|ALLOW|While using the app|Разрешить)$',wait=3,must=False)
 def start():
@@ -71,14 +73,14 @@ def alarms():
 res=[]
 def step(name):
     def deco(f):
-        log('\n###',name)
+        log('\n###',name); calm()
         try: r=f(); res.append((name,'OK' if r is not False else 'FAIL',''))
         except Exception as e: res.append((name,'FAIL',str(e)[:200])); log(traceback.format_exc()[-700:])
         shot(re.sub(r'\W+','_',name)); 
         if res[-1][1]=='FAIL': dump(f'{n[0]:02d}-dump')
         log('   ->',res[-1][1]); return f
     return deco
-adb('logcat','-c'); sh('settings put system screen_off_timeout 1800000'); sh('settings put secure show_ime_with_hard_keyboard 0')
+adb('logcat','-c'); sh('settings put system screen_off_timeout 1800000'); sh('settings put secure show_ime_with_hard_keyboard 1'); sh('settings put global hide_error_dialogs 1')
 log('API',API,sh('getprop ro.build.version.release').strip(),'webview',re.findall(r'Current WebView package.*',sh('dumpsys webviewupdate')))
 
 @step('install')
