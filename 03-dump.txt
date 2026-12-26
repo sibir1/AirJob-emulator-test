@@ -1,0 +1,6 @@
+LinearLayout id=com.denisairtech.airmaster:id/action_bar_root b=[0, 0, 1080, 2274] t='' d=''
+FrameLayout id=android:id/content b=[0, 0, 1080, 2274] t='' d=''
+FrameLayout id=com.denisairtech.airmaster:id/root b=[0, 0, 1080, 2274] t='' d=''
+WebView id= b=[0, 63, 1080, 2274] t='AirJob' d=''
+View id=app b=[0, 63, 1080, 2274] t='' d=''
+View id=toast b=[490, 2016, 590, 2079] t='' d=''
