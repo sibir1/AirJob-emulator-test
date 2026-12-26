@@ -83,9 +83,9 @@ def step(name):
 adb('logcat','-c'); sh('settings put system screen_off_timeout 1800000'); sh('settings put secure show_ime_with_hard_keyboard 1'); sh('settings put global hide_error_dialogs 1')
 log('API',API,sh('getprop ro.build.version.release').strip(),'webview',re.findall(r'Current WebView package.*',sh('dumpsys webviewupdate')))
 
-OLD='apk/AirJob-0.6.29.apk'
-if API>=34:
-    @step('upgrade from 0.6.29 keeps data')
+OLD='apk/AirJob-0.6.31.apk'
+if True:
+    @step('upgrade from 0.6.31 keeps data')
     def _():
         log(adb('install','-r',OLD,t=180).strip()); start(); tap('^Русский$'); tapto('^Далее',lambda:find(None,id='obBiz')); typ('obBiz','Denis Air Tech'); hidekb(); tapto('^Далее',lambda:find('^Готово')); tapto('^Готово',lambda:not find('^Готово$'))
         tap('^Клиенты$'); tap('Новый клиент'); typ('cfName','Old Client'); hidekb(); tapto(None,lambda:not find(None,id='cfSave'),id='cfSave'); time.sleep(2)
@@ -150,6 +150,10 @@ def _():
     sh('cmd statusbar collapse'); sh(f'am force-stop {PKG}'); start()
     for t in ['Сервис','Статистика','Ещё','Журнал']: tap(f'^{t}$'); shot('tab_'+{'Сервис':'service','Статистика':'stats','Ещё':'more','Журнал':'cal'}[t])
     return alive()
+@step('month view')
+def _():
+    tap('^Журнал$'); tap('^Месяц$'); time.sleep(2); shot('month_top'); dump('month')
+    sh('input swipe 540 1500 540 900 400'); time.sleep(1.5); shot('month_scrolled'); sh('input swipe 540 900 540 1500 400'); time.sleep(1); return alive() and front()
 @step('pro without play')
 def _():
     tap('^Ещё$'); tap('AirJob Pro'); time.sleep(2); shot('paywall'); tap('Навсегда'); time.sleep(3); shot('buy'); dump('buy'); r=alive(); sh('input keyevent 4'); time.sleep(1); 
