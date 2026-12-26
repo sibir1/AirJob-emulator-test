@@ -11,9 +11,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {api: 29, v: v32}
-          - {api: 34, v: v32}
-          - {api: 36, v: v32}
+          - {api: 29, v: fixed}
+          - {api: 36, v: fixed}
 
     steps:
       - uses: actions/checkout@v4
@@ -25,7 +24,7 @@ jobs:
       - name: Test copy with fixes
         if: matrix.v == 'fixed'
         run: |
-          python3 test/patch.py
+          python3 test/build.py
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
           $BT/zipalign -p 4 fixed-unaligned.apk fixed.apk
           keytool -genkeypair -keystore t.jks -storepass android -alias t -keyalg RSA -validity 30 -dname CN=test
@@ -39,9 +38,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated
-          script: |
-            python3 test/e2e.py ${{ matrix.api }} apk/AirJob-0.6.32.apk
-            python3 test/rem.py ${{ matrix.api }} apk/AirJob-0.6.32.apk
+          script: python3 test/fix.py ${{ matrix.api }} fixed.apk
       - name: Save results
         if: always()
         run: |

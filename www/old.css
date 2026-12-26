@@ -1,0 +1,150 @@
+/* Запасные отступы для WebView до версии 84, где flex не понимает gap.
+   Файл подключается из index.html только на таких телефонах и стоит ДО style.css,
+   поэтому собственные margin элементов остаются главнее. */
+.hdr>*+*{margin-inline-start:4px}
+.seg>*{margin-inline-end:2px}
+.seg>:last-child{margin-inline-end:0}
+.tab>*+*{margin-top:3px}
+.fab>*+*{margin-inline-start:8px}
+.wstrip>*+*{margin-inline-start:3px}
+.wd>*+*{margin-top:1px}
+.wd i>*+*{margin-inline-start:2px}
+.dsum>*{margin-inline-end:8px}
+.dsum>:last-child{margin-inline-end:0}
+.dsum span>*+*{margin-inline-start:6px}
+.chip>*+*{margin-inline-start:4px}
+.jb>*+*{margin-top:1px}
+.jb1>*+*{margin-inline-start:4px}
+.jb3>*+*{margin-inline-start:3px}
+.jb.cmp>*+*{margin-top:0}
+.wnav>*+*{margin-inline-start:8px}
+.banner>*+*{margin-inline-start:10px}
+.tip>*+*{margin-inline-start:10px}
+.sum>*+*{margin-inline-start:8px}
+.sortchip>*+*{margin-inline-start:5px}
+.row>*+*{margin-inline-start:12px}
+.li-m>*+*{margin-top:2px}
+.mini>*{margin-bottom:6px;margin-inline-end:6px}
+.mini>:last-child{margin-inline-end:0}
+.mini i>*+*{margin-inline-start:3px}
+.empty>*+*{margin-top:8px}
+.ct>*+*{margin-inline-start:6px}
+.crow>*+*{margin-inline-start:12px}
+.trow>*+*{margin-inline-start:10px}
+.trow span>*+*{margin-inline-start:6px}
+.abtn>*+*{margin-inline-start:7px}
+.link>*+*{margin-inline-start:3px}
+.jh1>*{margin-bottom:6px;margin-inline-end:6px}
+.jh1>:last-child{margin-inline-end:0}
+.stchip>*+*{margin-inline-start:4px}
+.jh3>*+*{margin-inline-start:6px}
+.tile>*+*{margin-top:8px}
+.urow>*+*{margin-inline-start:10px}
+.chero>*+*{margin-top:6px}
+.chips>*{margin-bottom:7px;margin-inline-end:7px}
+.chips>:last-child{margin-inline-end:0}
+.ch>*+*{margin-inline-start:5px}
+.kpis>div>*+*{margin-top:3px}
+.nextj>*+*{margin-inline-start:10px}
+.hrow>*+*{margin-inline-start:10px}
+.hend>*+*{margin-top:2px}
+.k>*+*{margin-top:3px}
+.bars>*+*{margin-inline-start:5px}
+.bars.dense>*+*{margin-inline-start:2px}
+.bar>*+*{margin-top:4px}
+.stline>*+*{margin-inline-start:2px}
+.legend span>*+*{margin-inline-start:5px}
+.biz>*+*{margin-inline-start:14px}
+.gt>*+*{margin-inline-start:8px}
+.mrow>*+*{margin-inline-start:12px}
+.cc>*+*{margin-inline-start:8px}
+.abox>*+*{margin-top:6px}
+.pick>*+*{margin-inline-start:12px}
+.li>*+*{margin-inline-start:10px}
+.mrow2>*+*{margin-inline-start:6px}
+.trow.big .tin>*+*{margin-inline-start:6px}
+.toggle>*+*{margin-inline-start:10px}
+.toggle>span:first-child>*+*{margin-inline-start:8px}
+.ph.add>*+*{margin-top:3px}
+.ph-load>*+*{margin-top:6px}
+.btn>*+*{margin-inline-start:8px}
+.stimes label>*+*{margin-inline-start:8px}
+.stimes span>*+*{margin-top:6px}
+.tpl-f>*{margin-bottom:8px;margin-inline-end:8px}
+.tpl-f>:last-child{margin-inline-end:0}
+.sheet>*+*{margin-top:10px}
+.mitem>*+*{margin-inline-start:12px}
+#toast.snack>*+*{margin-inline-start:8px}
+.sp-c>*+*{margin-top:8px}
+.amtbox>*+*{margin-inline-start:8px}
+.prow>*+*{margin-inline-start:10px}
+.k.exl .exb>*+*{margin-inline-start:6px}
+.bars.two .pair>*+*{margin-inline-start:2px}
+.bars.two.dense .pair>*+*{margin-inline-start:1px}
+.ct .lg>*+*{margin-inline-start:5px}
+.row.cat>*+*{margin-inline-start:10px}
+.cal-h>*+*{margin-inline-start:6px}
+.abox>*+*{margin-top:8px}
+.md-b>*+*{margin-top:2px}
+.mchip>*+*{margin-inline-start:3px}
+.mday-h>*{margin-bottom:8px;margin-inline-end:8px}
+.mday-h>:last-child{margin-inline-end:0}
+.mday-title>*+*{margin-top:2px}
+.mday-acts>*{margin-bottom:6px;margin-inline-end:6px}
+.mday-acts>:last-child{margin-inline-end:0}
+.btn.sm>*+*{margin-inline-start:4px}
+.sday .toggle>span:first-child>*+*{margin-top:0}
+.cpick>*+*{margin-inline-start:10px}
+.mrow3>*+*{margin-inline-start:6px}
+.hint.ctr>*+*{margin-inline-start:6px}
+.rep .rp-u>*{margin-bottom:6px;margin-inline-end:6px}
+.rep .rp-u>:last-child{margin-inline-end:0}
+.rep .rp-u span>*+*{margin-inline-start:5px}
+.rep .rp-l>*+*{margin-inline-start:8px}
+.rep .rp-ck>*{margin-bottom:5px;margin-inline-end:10px}
+.rep .rp-ck>:last-child{margin-inline-end:0}
+.rep .rp-ck span>*+*{margin-top:3px}
+.rpj>*+*{margin-top:2px}
+.botbar>*+*{margin-inline-start:10px}
+.botbar .btn>*+*{margin-inline-start:6px}
+.lg>*+*{margin-inline-start:5px}
+.evhead>*{margin-inline-end:8px}
+.evhead>:last-child{margin-inline-end:0}
+.pager.mzoom .md-b>*+*{margin-top:3px}
+.pager.mz2 .mchip>*{margin-bottom:1px;}
+.pager.mz3 .mchip>*{margin-bottom:1px;}
+.timesheet .ts-chips>*+*{margin-inline-start:8px}
+.timesheet .ts-busy>*+*{margin-top:4px}
+.ob-steps>*{margin-inline-end:6px}
+.ob-steps>:last-child{margin-inline-end:0}
+.obbanner>*+*{margin-inline-start:12px}
+.abtn.remrow>*+*{margin-inline-start:10px}
+.ublk-t>*+*{margin-inline-start:6px}
+.pro-cards>*+*{margin-top:10px}
+.pro-card>*+*{margin-inline-start:12px}
+.pro-links>*+*{margin-inline-start:8px}
+.kpis button.kpi-last>*+*{margin-top:3px}
+.upd-box>*+*{margin-inline-start:8px}
+.upd-box.dl>*+*{margin-top:7px}
+.upd-row>*+*{margin-inline-start:8px}
+#jdClientCard #jdClient>*+*{margin-inline-start:12px}
+button.inp.pick>*+*{margin-inline-start:8px}
+#pickLayer .pck-nav>*+*{margin-inline-start:8px}
+#pickLayer .pck-clk .clk-head>*+*{margin-inline-start:4px}
+.cal-pick-h>*+*{margin-top:6px}
+.cal-pick-h .cpk-row>*+*{margin-inline-start:4px}
+.cal-pick-h .cpk-tools>*+*{margin-inline-start:4px}
+.card.sc .ct>*+*{margin-inline-start:8px}
+#pickLayer .pck-title>*+*{margin-inline-start:4px}
+#pickLayer .pck-chips>*{margin-bottom:8px;margin-inline-end:8px}
+#pickLayer .pck-chips>:last-child{margin-inline-end:0}
+.uv-line>*+*{margin-inline-start:12px}
+#jdClientCard #jdClient>*+*{margin-inline-start:14px}
+#hdClient.jd-hero .crow>*+*{margin-inline-start:14px}
+.stepper button.inp.pick>*+*{margin-inline-start:0}
+.evc-lab>*+*{margin-inline-start:8px}
+.evc-row>*{margin-inline-end:8px}
+.evc-row>:last-child{margin-inline-end:0}
+@media (max-width:380px){.acts3 .abtn>*+*{margin-inline-start:3px}}
+@media (max-width:380px){#jdBar .btn.big>*+*{margin-inline-start:5px}}
+@media (max-width:380px){.cal-h>*+*{margin-inline-start:4px}}

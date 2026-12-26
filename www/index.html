@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0B4F8A">
+<script>
+(function(){
+  /* WebView до 76 не сообщает системную тему: тогда спрашиваем приложение (AMB.sysDark) */
+  window.sysDark=function(){
+    try{
+      if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)return true;
+      if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)return false;
+      return !!(window.AMB&&typeof AMB.sysDark==='function'&&AMB.sysDark());
+    }catch(e){return false}
+  };
+  var p='system';
+  try { p = localStorage.getItem('airjob-theme') || 'system'; } catch (e) {}
+  var dark = p==='dark' || (p!=='light' && window.sysDark());
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme-pref', p);
+  document.documentElement.style.background = dark ? '#0B1220' : '#F3F6FA';
+  var m=document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute('content', dark ? '#0A3A66' : '#0B4F8A');
+})();
+</script>
+<title>AirJob</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script>
+/* WebView до 84 не понимает gap во flex: подключаем запасные отступы */
+(function(){
+  var r=document.documentElement,d=document.createElement('div');
+  d.style.cssText='position:absolute;visibility:hidden;display:flex;flex-direction:column;row-gap:1px';
+  d.appendChild(document.createElement('div'));d.appendChild(document.createElement('div'));
+  r.appendChild(d);var ok=d.scrollHeight===1;r.removeChild(d);
+  if(ok)return;
+  document.write('<link rel="stylesheet" href="old.css">');
+  /* Значок и голый текст рядом: заворачиваем текст, чтобы отступ было к чему применить */
+  function fix(p){
+    if(!p||p.nodeType!==1||!p.firstElementChild||p.namespaceURI!==r.namespaceURI)return;
+    var has=false,n;
+    for(n=p.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.data.trim()){has=true;break}
+    if(!has||getComputedStyle(p).display.indexOf('flex')<0)return;
+    for(n=p.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.data.trim()){
+      var x=document.createElement('x-t');p.replaceChild(x,n);x.appendChild(n);n=x;
+    }
+  }
+  new MutationObserver(function(l){
+    for(var i=0;i<l.length;i++){
+      if(l[i].addedNodes.length)fix(l[i].target);
+      for(var j=0;j<l[i].addedNodes.length;j++){
+        var a=l[i].addedNodes[j];if(a.nodeType!==1)continue;
+        fix(a);var q=a.querySelectorAll('*');for(var k=0;k<q.length;k++)fix(q[k]);
+      }
+    }
+  }).observe(r,{childList:true,subtree:true});
+})();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="splash" aria-hidden="true">
+  <div class="sp-c"><img src="logo.png" alt=""><b>AirJob</b><small>Denis Air Tech</small><span class="sp-test" id="spTest" hidden>TEST</span><div class="sp-bar"><i></i></div></div>
+</div>
+<div id="app"></div>
+<div id="screen"></div>
+<div id="modal"></div>
+<div id="pickLayer"></div>
+<div id="toast"></div>
+<div id="sugBox" hidden role="listbox"></div>
+<script src="i18n.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="finance.js"></script>
+</body>
+</html>
