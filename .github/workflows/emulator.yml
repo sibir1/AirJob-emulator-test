@@ -1,0 +1,37 @@
+name: emulator
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  test:
+    if: ${{ !startsWith(github.ref_name, 'results-') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [29, 34, 36]
+    steps:
+      - uses: actions/checkout@v4
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        continue-on-error: true
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated
+          script: python3 test/e2e.py ${{ matrix.api }}
+      - name: Save results
+        if: always()
+        run: |
+          mkdir -p out && cd out && git init -q -b results-${{ matrix.api }}
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add -A && git commit -q --allow-empty -m "run ${{ github.run_number }}"
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:results-${{ matrix.api }}
