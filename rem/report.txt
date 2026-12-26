@@ -1,0 +1,27 @@
+API 34 14 webview ['Current WebView package (name, version): (com.google.android.webview, 113.0.5672.136)']
+clock set Sat Dec 26 19:24:33 UTC 2026
+
+### install
+   -> OK
+
+### setup
+tap ^Далее: worked on try 1
+tap ^Далее: worked on try 1
+tap ^Готово: worked on try 1
+tap cfSave: worked on try 1
+   -> OK
+
+### real time reminder, app in background
+allow True
+now Sat Dec 26 19:26:09 UTC 2026 ALARMS ['26.12 19:30 UTC RTC_WAKEUP #8: Alarm{1e2057f type 0 origWhen 1798313400000 w']
+FIRED Sat Dec 26 19:30:30 UTC 2026 ['vis=0', 'android.title=String (20:30 · Установка кондиционера · Test Client)', 'android.text=String ()', 'vis=1', 'android.title=String (AirJob)', 'android.text=String (Предстоящий выезд)']
+   -> OK
+
+### tap opens job
+   -> OK
+
+### SUMMARY
+OK   install 
+OK   setup 
+OK   real time reminder, app in background 
+OK   tap opens job 
